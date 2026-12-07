@@ -4,10 +4,12 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
 
 import CounterScreen from './src/screens/CounterScreen';
+import WelcomeScreen from './src/screens/WelcomeScreen';
 import NameScreen from './src/screens/NameScreen';
 import TimerScreen from './src/screens/TimerScreen';
 import PostsScreen from './src/screens/PostsScreen';
 import PostViewScreen from './src/screens/PostViewScreen';
+import PostFormScreen from './src/screens/PostFormScreen';
 import AboutScreen from './src/screens/AboutScreen';
 import { colors } from './src/theme/colors';
 
@@ -26,6 +28,13 @@ function PostsStack() {
         name="PostView"
         component={PostViewScreen}
         options={{ title: 'Пост' }}
+      />
+      <Stack.Screen
+        name="PostForm"
+        component={PostFormScreen}
+        options={({ route }: any) => ({
+          title: route.params?.post ? 'Редактировать' : 'Новый пост',
+        })}
       />
     </Stack.Navigator>
   );
@@ -49,31 +58,16 @@ export default function App() {
           tabBarInactiveTintColor: colors.textSecondary,
         }}
       >
-        <Tab.Screen
-          name="Counter"
-          component={CounterScreen}
-          options={{ title: 'Счётчик' }}
-        />
-        <Tab.Screen
-          name="Name"
-          component={NameScreen}
-          options={{ title: 'Имя' }}
-        />
-        <Tab.Screen
-          name="Timer"
-          component={TimerScreen}
-          options={{ title: 'Таймер' }}
-        />
+        <Tab.Screen name="Counter" component={CounterScreen} options={{ title: 'Счётчик' }} />
+        <Tab.Screen name="Welcome" component={WelcomeScreen} options={{ title: 'Welcome' }} />
+        <Tab.Screen name="Name" component={NameScreen} options={{ title: 'Имя' }} />
+        <Tab.Screen name="Timer" component={TimerScreen} options={{ title: 'Таймер' }} />
         <Tab.Screen
           name="Posts"
           component={PostsStack}
           options={{ title: 'Posts', headerShown: false }}
         />
-        <Tab.Screen
-          name="About"
-          component={AboutScreen}
-          options={{ title: 'О приложении' }}
-        />
+        <Tab.Screen name="About" component={AboutScreen} options={{ title: 'О приложении' }} />
       </Tab.Navigator>
     </NavigationContainer>
   );

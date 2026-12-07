@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useLayoutEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,7 +7,7 @@ import {
   Pressable,
   StyleSheet,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getPosts, Post } from '../api';
 
 export default function PostsScreen() {
@@ -16,7 +16,7 @@ export default function PostsScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  async function load() {
+  const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -27,11 +27,27 @@ export default function PostsScreen() {
     } finally {
       setLoading(false);
     }
-  }
-
-  useEffect(() => {
-    load();
   }, []);
+
+  // перезагружаем список при возврате с экрана формы
+  useFocusEffect(
+    useCallback(() => {
+      load();
+    }, [load])
+  );
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <Pressable
+          onPress={() => navigation.navigate('PostForm')}
+          style={{ paddingHorizontal: 12 }}
+        >
+          <Text style={{ fontSize: 24, color: '#5EEAD4' }}>＋</Text>
+        </Pressable>
+      ),
+    });
+  }, [navigation]);
 
   if (loading) {
     return (
