@@ -1,13 +1,35 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
 
 import CounterScreen from './src/screens/CounterScreen';
-import HelloWorldScreen from './src/screens/HelloWorldScreen';
+import NameScreen from './src/screens/NameScreen';
+import TimerScreen from './src/screens/TimerScreen';
+import PostsScreen from './src/screens/PostsScreen';
+import PostViewScreen from './src/screens/PostViewScreen';
 import AboutScreen from './src/screens/AboutScreen';
 import { colors } from './src/theme/colors';
 
 const Tab = createBottomTabNavigator();
+const Stack = createNativeStackNavigator();
+
+function PostsStack() {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen
+        name="PostsList"
+        component={PostsScreen}
+        options={{ title: 'Posts' }}
+      />
+      <Stack.Screen
+        name="PostView"
+        component={PostViewScreen}
+        options={{ title: 'Пост' }}
+      />
+    </Stack.Navigator>
+  );
+}
 
 export default function App() {
   return (
@@ -33,9 +55,19 @@ export default function App() {
           options={{ title: 'Счётчик' }}
         />
         <Tab.Screen
-          name="Labs"
-          component={HelloWorldScreen}
-          options={{ title: 'Labs' }}
+          name="Name"
+          component={NameScreen}
+          options={{ title: 'Имя' }}
+        />
+        <Tab.Screen
+          name="Timer"
+          component={TimerScreen}
+          options={{ title: 'Таймер' }}
+        />
+        <Tab.Screen
+          name="Posts"
+          component={PostsStack}
+          options={{ title: 'Posts', headerShown: false }}
         />
         <Tab.Screen
           name="About"

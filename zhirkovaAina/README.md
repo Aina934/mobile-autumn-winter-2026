@@ -1,6 +1,6 @@
 Жиркова Аина
-Пара 2
-- Сделала Welcome-экран
-- Подключила Bottom Tabs: Home / Labs / About
-- Вкладка Labs — заглушка «Скоро: useState»
-- Чем пользовалась: сама + ИИ для настройки навигации
+Expo + TypeScript, React Navigation (Bottom Tabs + Native Stack).
+## Как запустить
+```bash
+npx expo install
+npx expo start
